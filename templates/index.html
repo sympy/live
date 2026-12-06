@@ -119,6 +119,23 @@
 
       iframe.src = iframe_src;
     }
+
+    var versionPicker = document.getElementById('sympy-version');
+    if (versionPicker) {
+      var ownVersion = "{{ 'dev' if is_dev else 'stable' }}";
+
+      // Each version has its own page. The query string is kept so that
+      // ?evaluate= links carry over to the other version.
+      versionPicker.addEventListener('change', function() {
+        var target = versionPicker.value === 'dev' ? '/dev/' : '/';
+        window.location.assign(target + window.location.search);
+      });
+
+      // The browser can restore the previous selection when coming back.
+      window.addEventListener('pageshow', function() {
+        versionPicker.value = ownVersion;
+      });
+    }
   });
 
   function addThemeToUrl(url) {
@@ -151,6 +168,15 @@
 {% block content %}
   <div class="title-bar">
     <h1 class="title-text">SymPy Live</h1>
+    {% if dev_available %}
+    <label class="version-picker">
+      <span class="sr-only">SymPy version</span>
+      <select id="sympy-version" autocomplete="off">
+        <option value="stable" {% if not is_dev %}selected{% endif %}>Stable</option>
+        <option value="dev" {% if is_dev %}selected{% endif %}>Development (nightly)</option>
+      </select>
+    </label>
+    {% endif %}
     <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
       <i class="fa-solid" aria-hidden="true"></i>
       <span class="sr-only">Toggle theme</span>

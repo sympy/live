@@ -14,14 +14,25 @@ on:
   # Allow manual trigger to rebuild if something failed
   workflow_dispatch:
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
+    name: Build the site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read # to check out the repository
     steps:
       - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
@@ -32,10 +43,29 @@ jobs:
       - name: Download latest stable SymPy wheel
         run: |
           mkdir -p custom_wheels
+          rm -f custom_wheels/sympy-*.whl
           python -m pip download sympy \
-          --only-binary=:all: \
-          --no-deps \
-          --dest custom_wheels
+            --only-binary=:all: \
+            --no-deps \
+            --dest custom_wheels
+
+      # The dev shell is optional, so that an outage of the nightly index
+      # does not hold back the stable site.
+      - name: Download latest nightly SymPy wheel
+        id: nightly
+        run: |
+          if python -m pip download sympy \
+            --pre \
+            --index-url https://pypi.anaconda.org/scientific-python-nightly-wheels/simple \
+            --only-binary=:all: \
+            --no-deps \
+            --dest custom_wheels
+          then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No nightly SymPy wheel, building without the dev shell"
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Reduce the size of the wheel
         run: pipx run unvendor_tests_from_wheel.py custom_wheels/
@@ -50,20 +80,23 @@ jobs:
         run: echo "live.sympy.org" > ./_output/CNAME
 
       - name: Upload (dist)
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: jupyterlite-demo-dist-${{ github.run_number }}
           path: ./_output
           if-no-files-found: error
+    outputs:
+      nightly-available: ${{ steps.nightly.outputs.available }}
 
   deploy:
+    name: Deploy to GitHub Pages
     if: github.ref == 'refs/heads/main'
     needs: build
     permissions:
-      contents: write
+      contents: write # to push the built site to the gh-pages branch
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: jupyterlite-demo-dist-${{ github.run_number }}
           path: ./dist
@@ -78,3 +111,37 @@ jobs:
           publish_dir: dist
           user_name: "github-actions[bot]"
           user_email: "github-actions[bot]@users.noreply.github.com"
+
+  report-missing-nightly:
+    name: Report a missing nightly wheel
+    if: >-
+      needs.build.outputs.nightly-available == 'false'
+      && github.ref == 'refs/heads/main'
+      && github.repository == 'sympy/live'
+    needs: build
+    permissions:
+      issues: write # to open or update the issue about the missing nightly wheel
+    runs-on: ubuntu-slim
+    steps:
+      - name: Open an issue, or update the one that is already open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: Nightly SymPy wheel could not be downloaded
+        run: |
+          cat > body.md <<EOF
+          The site is being built without the development shell at https://live.sympy.org/dev/, as the nightly SymPy wheel could not be downloaded from https://pypi.anaconda.org/scientific-python-nightly-wheels/simple. The stable shell is not affected.
+
+          Latest affected run: $RUN_URL ($(date -u +%Y-%m-%d))
+
+          Each build on main that cannot find a nightly wheel updates this description. The development shell comes back with the first build that finds one again. Close this issue once it does.
+          EOF
+
+          number=$(gh issue list --state open --limit 100 --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
