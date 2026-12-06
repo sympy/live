@@ -33,7 +33,7 @@ def format_datetime(year, month, day):
 
 
 def get_sympy_versions():
-    """Get stable and development SymPy versions from custom_wheels/."""
+    """Get the stable SymPy version from custom_wheels/, and the development one if present."""
     versions = {}
     for wheel in Path("custom_wheels").glob("sympy-*-py3-none-any.whl"):
         match = re.fullmatch(r"sympy-(.+)-py3-none-any\.whl", wheel.name)
@@ -48,11 +48,8 @@ def get_sympy_versions():
             )
         versions[channel] = version
 
-    missing = {"stable", "dev"} - versions.keys()
-    if missing:
-        raise RuntimeError(
-            "Missing SymPy wheel(s): " + ", ".join(sorted(missing))
-        )
+    if "stable" not in versions:
+        raise RuntimeError("No stable SymPy wheel found in custom_wheels/")
     return versions
 
 
@@ -62,6 +59,7 @@ sympy_versions = get_sympy_versions()
 
 env.filters["md5"] = md5_filter
 env.globals["datetime"] = format_datetime
+env.globals["dev_available"] = "dev" in sympy_versions
 env.install_null_translations()  # Currently only template is in English; no i18n
 
 # Generate index.html add required static/ files
@@ -72,10 +70,13 @@ destdir = "_output"
 
 print("Generating HTML pages from files in templates/")
 template = env.get_template("index.html")
-for destpath, is_dev in [
-    (os.path.join(destdir, "index.html"), False),
-    (os.path.join(destdir, "dev", "index.html"), True),
-]:
+pages = [(os.path.join(destdir, "index.html"), False)]
+if "dev" in sympy_versions:
+    pages.append((os.path.join(destdir, "dev", "index.html"), True))
+else:
+    print("    No nightly SymPy wheel found, skipping the dev page")
+
+for destpath, is_dev in pages:
     print("    Processing '%s'" % destpath)
     rendered = template.render(
         is_dev=is_dev,

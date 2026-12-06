@@ -54,7 +54,7 @@ Deployment to production is automated by the Github actions workflow [deploy.yml
 which performs the following steps:
 
 1. Installs Python and dependencies listed in `requirements.txt`
-2. Downloads the latest stable SymPy wheel from PyPI and the latest development wheel from the [scientific-python nightly wheel index](https://pypi.anaconda.org/scientific-python-nightly-wheels/simple), storing both in `custom_wheels/`. This directory is indexed by JupyterLite via the [`jupyter_lite_config.json`](jupyter_lite_config.json) file to make both wheels available to the Pyodide kernel.
+2. Downloads the latest stable SymPy wheel from PyPI and the latest development wheel from the [scientific-python nightly wheel index](https://pypi.anaconda.org/scientific-python-nightly-wheels/simple), storing both in `custom_wheels/`. This directory is indexed by JupyterLite via the [`jupyter_lite_config.json`](jupyter_lite_config.json) file to make both wheels available to the Pyodide kernel. If the nightly wheel cannot be downloaded, the site is built without the development page.
 3. Runs `unvendor_tests_from_wheel.py custom_wheels` to remove the tests from the downloaded wheel, reducing its size.
 4. Runs the command `jupyter lite build` to build the JupyterLab static site, placing the results in `_output/`.
 5. Runs `generate_index.py` to create the stable landing page at `_output/index.html` and the development landing page at `_output/dev/index.html`, both using the same JupyterLite REPL build.
@@ -71,7 +71,7 @@ but you'll run a local web server to view the static files in `_output`.
 The landing page loads the REPL from the same origin, so no source changes are needed:
 
 1. Install Python and dependencies listed in `requirements.txt`
-2. Download the latest stable and nightly SymPy wheels:
+2. Download the latest stable and nightly SymPy wheels. The nightly one is optional, and without it only the stable page is built:
 
    ```bash
     mkdir -p custom_wheels

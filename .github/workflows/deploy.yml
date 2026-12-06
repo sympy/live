@@ -38,6 +38,8 @@ jobs:
             --no-deps \
             --dest custom_wheels
 
+      # The dev shell is optional, so that an outage of the nightly index
+      # does not hold back the stable site.
       - name: Download latest nightly SymPy wheel
         run: |
           python -m pip download sympy \
@@ -45,7 +47,8 @@ jobs:
             --index-url https://pypi.anaconda.org/scientific-python-nightly-wheels/simple \
             --only-binary=:all: \
             --no-deps \
-            --dest custom_wheels
+            --dest custom_wheels \
+            || echo "::warning::No nightly SymPy wheel, building without the dev shell"
 
       - name: Reduce the size of the wheel
         run: pipx run unvendor_tests_from_wheel.py custom_wheels/
