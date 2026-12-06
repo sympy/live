@@ -75,8 +75,8 @@ The landing page loads the REPL from the same origin, so no source changes are n
 
    ```bash
     mkdir -p custom_wheels
-   rm -f custom_wheels/sympy-*.whl
-   python -m pip download sympy --only-binary=:all: --no-deps --dest custom_wheels
+    rm -f custom_wheels/sympy-*.whl
+    python -m pip download sympy --only-binary=:all: --no-deps --dest custom_wheels
     python -m pip download sympy --pre --index-url https://pypi.anaconda.org/scientific-python-nightly-wheels/simple --only-binary=:all: --no-deps --dest custom_wheels
    ```
 
