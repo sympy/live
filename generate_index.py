@@ -58,9 +58,10 @@ def get_sympy_versions():
 
 env = Environment(loader=FileSystemLoader("templates"), extensions=["jinja2.ext.i18n"])
 
+sympy_versions = get_sympy_versions()
+
 env.filters["md5"] = md5_filter
 env.globals["datetime"] = format_datetime
-env.globals["sympy_versions"] = get_sympy_versions()
 env.install_null_translations()  # Currently only template is in English; no i18n
 
 # Generate index.html add required static/ files
@@ -76,7 +77,10 @@ for destpath, is_dev in [
     (os.path.join(destdir, "dev", "index.html"), True),
 ]:
     print("    Processing '%s'" % destpath)
-    rendered = template.render(is_dev=is_dev)
+    rendered = template.render(
+        is_dev=is_dev,
+        sympy_version=sympy_versions["dev" if is_dev else "stable"],
+    )
     os.makedirs(os.path.dirname(destpath), exist_ok=True)
     if not is_dev:
         shutil.copyfile(destpath, destpath + ".bak")

@@ -43,7 +43,7 @@ In addition to the above, the SymPy Live shell depends on the following customiz
 
 > [!NOTE]
 > Pyodide might not have the latest version of SymPy available in PyPI. The [version of SymPy available in Pyodide](https://github.com/pyodide/pyodide/tree/main/packages/sympy) is updated only when a new version of Pyodide is released. This can take a considerable amount of time, which means that it can get outdated.
-> Therefore, the stable version is downloaded from PyPI and the development version from the [scientific-python nightly wheel index](https://pypi.anaconda.org/scientific-python-nightly-wheels/simple) before deployment. Both wheels are stored in `custom_wheels/`, which is indexed by JupyterLite via the `jupyter_lite_config.json` file. The version selector on each landing page installs the selected wheel into the shared REPL.
+> Therefore, the stable version is downloaded from PyPI and the development version from the [scientific-python nightly wheel index](https://pypi.anaconda.org/scientific-python-nightly-wheels/simple) before deployment. Both wheels are stored in `custom_wheels/`, which is indexed by JupyterLite via the `jupyter_lite_config.json` file. Each landing page installs its own version into the shared REPL, and the version selector switches between the two pages.
 > It is still recommended to keep updating the SymPy version in Pyodide to the latest version to ensure that the SymPy Live Shell is always up-to-date, so that we don't have to run the `pip download` command before every deployment.
 
 
