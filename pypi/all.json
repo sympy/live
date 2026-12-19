@@ -1,0 +1,50 @@
+{
+  "sympy": {
+    "releases": {
+      "1.14.0": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "0e27e5d6ea5840ecc3325d7ce9c4c6fd",
+            "sha256": "7f17ba47e644d96bb00c4601aac525d2e67d2bf469992d13d2543cbe7468a1f8"
+          },
+          "downloads": -1,
+          "filename": "sympy-1.14.0-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "0e27e5d6ea5840ecc3325d7ce9c4c6fd",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.9",
+          "size": 4185567,
+          "upload_time": "2026-12-19T03:00:41.249367Z",
+          "upload_time_iso_8601": "2026-12-19T03:00:41.249367Z",
+          "url": "./sympy-1.14.0-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ],
+      "1.16.0.dev393+gcbe4241cc": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "a81bec1f15a1b0e59a55537d727fbaa6",
+            "sha256": "dda930394ebd6321d9d9aaa144d9fcdf816b6f2b3b1d91d765e397bad925c508"
+          },
+          "downloads": -1,
+          "filename": "sympy-1.16.0.dev393+gcbe4241cc-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "a81bec1f15a1b0e59a55537d727fbaa6",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.10",
+          "size": 4449950,
+          "upload_time": "2026-12-19T03:00:40.223378Z",
+          "upload_time_iso_8601": "2026-12-19T03:00:40.223378Z",
+          "url": "./sympy-1.16.0.dev393+gcbe4241cc-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ]
+    }
+  }
+}
