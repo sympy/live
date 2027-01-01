@@ -18,9 +18,9 @@ jupyter_iframe_commands==0.3.0 \
 jupyterlite-core==0.8.8 \
     --hash=sha256:9dfea354dcada28b34142388ab6d7183bef816dfe2dc431b4b8174586e7f8434 \
     --hash=sha256:bcb8e91e6572079ae204e2bda21de0f355dbcfaafe6f554cbfb51a3b8e8d1c24
-jupyterlite-pyodide-kernel==0.8.7 \
-    --hash=sha256:367f74c99ff8ae518f537d077659ade10d305aeb8e089811b4beb81a8dbafb15 \
-    --hash=sha256:b3f596a7452600f62af7bc9530cec49f70106a8e59e59290f4c6e9fb36d0f2f1
+jupyterlite-pyodide-kernel==0.9.0 \
+    --hash=sha256:dc983a68e0e9f154e0f5e0b471e93015e1745c6e4b975b95261704378a2dcae3 \
+    --hash=sha256:e109ade03b58cab58e40e0014cb3af3e04fac020da4ff7788bf1e66abafc6840
 MarkupSafe==3.0.4 \
     --hash=sha256:007e1ffd9bf65bb6ee96df7b258fc632a4868dd5566037986c64781f35a36e98 \
     --hash=sha256:02fa4acbc6a3fc5c693c34d4dd8c1130b7fe99cc915181b0ddd6f72aeb296002 \
