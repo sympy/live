@@ -15,6 +15,10 @@ updates:
       default-days: 7
   - package-ecosystem: "pip"
     directory: "/"
+    groups:
+      jupyterlite:
+        patterns:
+          - "jupyterlite-*" # jupyterlite-core and jupyterlite-pyodide-kernel pin each other
     schedule:
       interval: monthly
     cooldown:
