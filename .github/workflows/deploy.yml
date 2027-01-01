@@ -68,13 +68,13 @@ jobs:
           fi
 
       - name: Reduce the size of the wheel
-        run: pipx run unvendor_tests_from_wheel.py custom_wheels/
+        run: python unvendor_tests_from_wheel.py custom_wheels/
 
       - name: Build the JupyterLite site
         run: jupyter lite build
 
       - name: Add custom index.html (live.sympy.org landing page) and static/ files
-        run: pipx run generate_index.py
+        run: python generate_index.py
 
       - name: Add CNAME file containing live.sympy.org
         run: echo "live.sympy.org" > ./_output/CNAME
