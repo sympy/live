@@ -2,17 +2,6 @@
 
 {% set path = "repl/" %}
 {% set query = "?toolbar=1&kernel=python" %}
-{% set preinitcode = "\n".join([
-    "%pip install sympy==" ~ sympy_version
-]) %}
-
-{% set initcode = "\n".join([
-    "from sympy import *",
-    "init_printing()",
-    "x, y, z, t = symbols('x y z t')",
-    "k, m, n = symbols('k m n', integer=True)",
-    "f, g, h = symbols('f g h', cls=Function)"
-]) %}
 
 {% block title %}SymPy Live Shell{% endblock %}
 {% block titleh1 %}SymPy Live Shell{% endblock %}
@@ -47,9 +36,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', function() {
-    // default iframe src with SymPy initcode
+    // The sympy-live extension in the REPL installs this SymPy version and runs the startup commands.
     // see https://jupyterlite.readthedocs.io/en/stable/quickstart/embed-repl.html#configuration for URL customisation
-    var iframe_src = "/{{ path }}{{ query|safe }}&code={{ preinitcode|urlencode }}&code={{ initcode|urlencode }}";
+    var iframe_src = "/{{ path }}{{ query|safe }}&sympy={{ sympy_version|urlencode }}";
 
     // check if we have additional statements to evaluate in the query string
     var statements = getURLParameter('evaluate');

@@ -6,5 +6,8 @@
   },
   "PipliteAddon": {
     "piplite_urls": ["custom_wheels/"]
+  },
+  "FederatedExtensionAddon": {
+    "extra_labextensions_path": ["labextensions"]
   }
 }

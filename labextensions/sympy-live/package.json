@@ -1,0 +1,13 @@
+{
+    "name": "sympy-live",
+    "version": "0.1.0",
+    "description": "Starts SymPy in the kernels of the SymPy Live shell",
+    "private": true,
+    "jupyterlab": {
+        "extension": true,
+        "_build": {
+            "load": "index.js",
+            "extension": "./extension"
+        }
+    }
+}
