@@ -1,0 +1,128 @@
+{
+  "ipykernel": {
+    "releases": {
+      "6.9.2": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "f630d8c468d040ea743407212d2d38ca",
+            "sha256": "3d67dd5b2650585c15c9f1389f8c225444670d3203b9a1a709a32f2fca70813c"
+          },
+          "downloads": -1,
+          "filename": "ipykernel-6.9.2-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "f630d8c468d040ea743407212d2d38ca",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.13",
+          "size": 2707,
+          "upload_time": "2026-12-15T08:39:10.451199Z",
+          "upload_time_iso_8601": "2026-12-15T08:39:10.451199Z",
+          "url": "./ipykernel-6.9.2-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ]
+    }
+  },
+  "piplite": {
+    "releases": {
+      "0.9.0": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "34cd462c710008fb04ffb03f8932f89b",
+            "sha256": "6fc60c148780a7a0fd011bad113f915f6e4598e0d9a00e94fe08e16afd031794"
+          },
+          "downloads": -1,
+          "filename": "piplite-0.9.0-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "34cd462c710008fb04ffb03f8932f89b",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.13",
+          "size": 7912,
+          "upload_time": "2026-12-15T08:39:10.450891Z",
+          "upload_time_iso_8601": "2026-12-15T08:39:10.450891Z",
+          "url": "./piplite-0.9.0-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ]
+    }
+  },
+  "pyodide-kernel": {
+    "releases": {
+      "0.9.0": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "df31aec48276c19bfba9fccfa216c189",
+            "sha256": "14987bb8c2ff9c39ee368b4011922834f932139a5320b90db8b06048f0208101"
+          },
+          "downloads": -1,
+          "filename": "pyodide_kernel-0.9.0-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "df31aec48276c19bfba9fccfa216c189",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.13",
+          "size": 11516,
+          "upload_time": "2026-12-15T08:39:10.450515Z",
+          "upload_time_iso_8601": "2026-12-15T08:39:10.450515Z",
+          "url": "./pyodide_kernel-0.9.0-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ]
+    }
+  },
+  "widgetsnbextension": {
+    "releases": {
+      "3.6.999": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "cb25150cd16990dea158aaa7479b689f",
+            "sha256": "da9cb4c0ae3860f98410dee12d72f289820c11ad964091c05d4ee963d49af0b4"
+          },
+          "downloads": -1,
+          "filename": "widgetsnbextension-3.6.999-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "cb25150cd16990dea158aaa7479b689f",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.13",
+          "size": 2346,
+          "upload_time": "2026-12-15T08:39:10.451491Z",
+          "upload_time_iso_8601": "2026-12-15T08:39:10.451491Z",
+          "url": "./widgetsnbextension-3.6.999-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ],
+      "4.0.999": [
+        {
+          "comment_text": "",
+          "digests": {
+            "md5": "1deca1956bb0888114ac81ca255d1062",
+            "sha256": "b9144fd330563605fd793d8015c456253593cec151fab4fb557538197a74d620"
+          },
+          "downloads": -1,
+          "filename": "widgetsnbextension-4.0.999-py3-none-any.whl",
+          "has_sig": false,
+          "md5_digest": "1deca1956bb0888114ac81ca255d1062",
+          "packagetype": "bdist_wheel",
+          "python_version": "py3",
+          "requires_python": ">=3.13",
+          "size": 2349,
+          "upload_time": "2026-12-15T08:39:10.451820Z",
+          "upload_time_iso_8601": "2026-12-15T08:39:10.451820Z",
+          "url": "./widgetsnbextension-4.0.999-py3-none-any.whl",
+          "yanked": false,
+          "yanked_reason": null
+        }
+      ]
+    }
+  }
+}
